@@ -1,0 +1,60 @@
+<mvc:View controllerName="perf.review.controller.Review" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
+  <Page title="{/review/employee} - {/review/cycle}" showNavButton="true" navButtonPress=".onBack">
+    <VBox class="sapUiSmallMargin">
+      <ObjectStatus text="{path: '/review/stage', formatter: '.stageText'}" state="{path: '/review/stage', formatter: '.stageState'}" inverted="true"/>
+      <ObjectNumber visible="{= !!${/review/rating} }" number="{/review/rating}" unit="/ 5 overall" class="sapUiSmallMarginTop"/>
+    </VBox>
+    <List items="{path: '/review/goals', templateShareable: false}" noDataText="No goals yet" showSeparators="None">
+      <CustomListItem>
+        <Panel headerText="{title} (weight {weight}%)">
+          <VBox>
+            <Label text="Progress: {progress}%"/>
+            <Slider value="{progress}" min="0" max="100" step="5" width="20rem" enabled="{= ${/review/permissions/selfReview} }"/>
+            <HBox wrap="Wrap" class="sapUiSmallMarginTop">
+              <VBox class="sapUiMediumMarginEnd">
+                <Label text="Self rating"/>
+              <Select selectedKey="{self_rating}" width="9rem" forceSelection="false" enabled="{= ${/review/permissions/selfReview} }"><core:Item key="" text="Not rated"/><core:Item key="1" text="1"/><core:Item key="2" text="2"/><core:Item key="3" text="3"/><core:Item key="4" text="4"/><core:Item key="5" text="5"/></Select>
+                <Label text="Self comment"/>
+                <TextArea value="{self_comment}" width="22rem" rows="2" maxLength="300" editable="{= ${/review/permissions/selfReview} }"/>
+              </VBox>
+              <VBox visible="{= ${/review/permissions/managerReview} || !!${manager_rating} }">
+                <Label text="Manager rating"/>
+              <Select selectedKey="{manager_rating}" width="9rem" forceSelection="false" enabled="{= ${/review/permissions/managerReview} }"><core:Item key="" text="Not rated"/><core:Item key="1" text="1"/><core:Item key="2" text="2"/><core:Item key="3" text="3"/><core:Item key="4" text="4"/><core:Item key="5" text="5"/></Select>
+                <Label text="Manager comment"/>
+                <TextArea value="{manager_comment}" width="22rem" rows="2" maxLength="300" editable="{= ${/review/permissions/managerReview} }"/>
+              </VBox>
+            </HBox>
+            <HBox class="sapUiTinyMarginTop">
+              <Button text="Save" press=".onSaveGoal" visible="{= ${/review/permissions/selfReview} || ${/review/permissions/managerReview} }" class="sapUiTinyMarginEnd"/>
+              <Button text="Remove" type="Reject" press=".onRemoveGoal" visible="{= ${/review/permissions/editGoals} }"/>
+            </HBox>
+          </VBox>
+        </Panel>
+      </CustomListItem>
+    </List>
+    <Panel headerText="Add a goal" visible="{= !!${/review/permissions/editGoals} }">
+      <FlexBox wrap="Wrap" alignItems="End">
+        <VBox class="sapUiSmallMarginEnd">
+          <Label text="Goal" labelFor="title"/>
+          <Input id="title" value="{/newGoal/title}" width="24rem" maxLength="300"/>
+        </VBox>
+        <VBox class="sapUiSmallMarginEnd">
+          <Label text="Weight (%)" labelFor="weight"/>
+          <Input id="weight" type="Number" value="{/newGoal/weight}" width="7rem"/>
+        </VBox>
+        <Button text="Add goal" press=".onAddGoal"/>
+      </FlexBox>
+    </Panel>
+    <Panel headerText="Next step" visible="{= !!${/review/permissions/actions} &amp;&amp; ${/review/permissions/actions}.length > 0 }">
+      <Input value="{/note}" placeholder="Note (needed when sending back)" width="30rem" maxLength="300"/>
+      <HBox items="{path: '/review/permissions/actions', templateShareable: false}">
+        <Button text="{label}" type="{= ${needsNote} ? 'Default' : 'Emphasized' }" press=".onAction" class="sapUiTinyMarginEnd"/>
+      </HBox>
+    </Panel>
+    <Panel headerText="History" expandable="true">
+      <List items="{path: '/review/history', templateShareable: false}" noDataText="Nothing yet">
+        <StandardListItem title="{name}: {action}" description="{note}" info="{created_at} UTC"/>
+      </List>
+    </Panel>
+  </Page>
+</mvc:View>

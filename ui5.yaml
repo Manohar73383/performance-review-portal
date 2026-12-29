@@ -1,0 +1,24 @@
+specVersion: "3.0"
+type: application
+metadata:
+  name: perf.review
+framework:
+  name: OpenUI5
+  version: "1.136.0"
+  libraries:
+    - name: sap.ui.core
+    - name: sap.m
+    - name: sap.tnt
+    - name: themelib_sap_horizon
+server:
+  customMiddleware:
+    - name: review-api
+      afterMiddleware: compression
+---
+specVersion: "3.0"
+kind: extension
+type: server-middleware
+metadata:
+  name: review-api
+middleware:
+  path: srv/ui5-middleware.js

@@ -1,0 +1,21 @@
+{
+  "name": "performance-review-portal",
+  "version": "1.0.0",
+  "description": "Goal setting and performance reviews: SAPUI5 (OpenUI5), Express REST API, SQL storage",
+  "main": "srv/server.js",
+  "scripts": {
+    "start": "ui5 serve --port 8080",
+    "build": "ui5 build --all --clean-dest",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22.13 <23"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.22.3"
+  },
+  "devDependencies": {
+    "@ui5/cli": "^4.1.0"
+  }
+}

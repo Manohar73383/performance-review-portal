@@ -1,0 +1,26 @@
+<mvc:View controllerName="perf.review.controller.Reviews" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
+  <Page title="Reviews">
+    <headerContent>
+      <Label text="Cycle" labelFor="cycle"/>
+      <Select id="cycle" selectedKey="{/cycleId}" change=".onCycleChange" items="{path: '/cycles', templateShareable: false}">
+        <core:Item key="{id}" text="{name}"/>
+      </Select>
+    </headerContent>
+    <Table items="{/reviews}" noDataText="No reviews yet. HR opens a review cycle first.">
+      <columns>
+        <Column><Text text="Employee"/></Column>
+        <Column><Text text="Stage"/></Column>
+        <Column><Text text="Overall rating"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem type="Navigation" press=".onOpen">
+          <cells>
+            <ObjectIdentifier title="{employee}" text="Manager: {manager}"/>
+            <ObjectStatus text="{path: 'stage', formatter: '.stageText'}" state="{path: 'stage', formatter: '.stageState'}"/>
+            <Text text="{= ${rating} === null ? '-' : ${rating} + ' / 5' }"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Page>
+</mvc:View>

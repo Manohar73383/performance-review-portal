@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: performance-review-portal
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: node srv/server.js
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: DEMO_DATA
+        value: "1"

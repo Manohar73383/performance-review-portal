@@ -1,0 +1,26 @@
+<mvc:View controllerName="perf.review.controller.Cycles" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
+  <Page title="Review cycles">
+    <Panel headerText="Open a new cycle">
+      <FlexBox alignItems="Center">
+        <Input value="{/newCycle}" placeholder="For example: Annual review 2027" width="20rem" maxLength="60" class="sapUiSmallMarginEnd"/>
+        <Button text="Open cycle" type="Emphasized" press=".onOpenCycle"/>
+      </FlexBox>
+    </Panel>
+    <Table items="{/cycles}" noDataText="No cycles yet">
+      <columns>
+        <Column><Text text="Cycle"/></Column>
+        <Column><Text text="Status"/></Column>
+        <Column><Text text="Action"/></Column>
+      </columns>
+      <items>
+        <ColumnListItem>
+          <cells>
+            <Text text="{name}"/>
+            <ObjectStatus text="{status}" state="{= ${status} === 'OPEN' ? 'Success' : 'None' }"/>
+            <Button text="Close" visible="{= ${status} === 'OPEN' }" press=".onCloseCycle"/>
+          </cells>
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Page>
+</mvc:View>

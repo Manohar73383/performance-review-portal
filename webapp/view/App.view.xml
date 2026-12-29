@@ -1,0 +1,25 @@
+<mvc:View controllerName="perf.review.controller.App" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core" xmlns:tnt="sap.tnt" height="100%" displayBlock="true">
+  <tnt:ToolPage id="toolPage">
+    <tnt:header>
+      <tnt:ToolHeader visible="{= ${/route} !== 'login' }">
+        <Button icon="sap-icon://menu2" type="Transparent" tooltip="Menu" press=".onToggleMenu"/>
+        <Title text="Performance Review Portal"/>
+        <ToolbarSpacer/>
+        <ObjectStatus text="{/user/name} ({/user/role})" icon="sap-icon://person-placeholder"/>
+        <Button text="Log out" icon="sap-icon://log" type="Transparent" press=".onLogout"/>
+      </tnt:ToolHeader>
+    </tnt:header>
+    <tnt:sideContent>
+      <tnt:SideNavigation visible="{= ${/route} !== 'login' }" selectedKey="{= ${/route} === 'review' ? 'reviews' : ${/route} }" itemSelect=".onMenuSelect">
+        <tnt:NavigationList>
+          <tnt:NavigationListItem key="reviews" text="Reviews" icon="sap-icon://goal"/>
+          <tnt:NavigationListItem key="dashboard" text="Dashboard" icon="sap-icon://bar-chart" visible="{= ${/user/role} !== 'EMPLOYEE' }"/>
+          <tnt:NavigationListItem key="cycles" text="Review cycles" icon="sap-icon://calendar" visible="{= ${/user/role} === 'HR' }"/>
+        </tnt:NavigationList>
+      </tnt:SideNavigation>
+    </tnt:sideContent>
+    <tnt:mainContents>
+      <NavContainer id="pages"/>
+    </tnt:mainContents>
+  </tnt:ToolPage>
+</mvc:View>

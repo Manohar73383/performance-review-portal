@@ -1,0 +1,32 @@
+<mvc:View controllerName="perf.review.controller.Dashboard" xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:core="sap.ui.core">
+  <Page title="Dashboard">
+    <headerContent>
+      <Label text="Cycle" labelFor="cycle"/>
+      <Select id="cycle" selectedKey="{/cycleId}" change=".onCycleChange" items="{path: '/cycles', templateShareable: false}">
+        <core:Item key="{id}" text="{name}"/>
+      </Select>
+    </headerContent>
+    <Panel headerText="Reviews by stage" class="sapUiSmallMarginBottom">
+      <List items="{path: '/dashboard/stages', templateShareable: false}" showSeparators="None">
+        <CustomListItem>
+          <HBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+            <Text text="{path: 'stage', formatter: '.stageText'}" width="15rem"/>
+            <ProgressIndicator percentValue="{percent}" showValue="false" displayAnimation="false" state="None" width="18rem" height="1rem" class="sapUiSmallMarginEnd"/>
+            <Text text="{value}"/>
+          </HBox>
+        </CustomListItem>
+      </List>
+    </Panel>
+    <Panel headerText="Overall ratings" class="sapUiSmallMarginBottom">
+      <List items="{path: '/dashboard/ratings', templateShareable: false}" showSeparators="None">
+        <CustomListItem>
+          <HBox alignItems="Center" class="sapUiTinyMarginTopBottom">
+            <Text text="{label}" width="15rem"/>
+            <ProgressIndicator percentValue="{percent}" showValue="false" displayAnimation="false" state="None" width="18rem" height="1rem" class="sapUiSmallMarginEnd"/>
+            <Text text="{value}"/>
+          </HBox>
+        </CustomListItem>
+      </List>
+    </Panel>
+  </Page>
+</mvc:View>

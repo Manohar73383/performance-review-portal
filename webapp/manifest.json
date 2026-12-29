@@ -1,0 +1,25 @@
+{
+  "_version": "1.60.0",
+  "sap.app": { "id": "perf.review", "type": "application", "title": "Performance Review Portal", "applicationVersion": { "version": "1.0.0" } },
+  "sap.ui5": {
+    "dependencies": { "libs": { "sap.m": {}, "sap.tnt": {} } },
+    "rootView": { "viewName": "perf.review.view.App", "type": "XML", "id": "root" },
+    "routing": {
+      "config": { "routerClass": "sap.m.routing.Router", "type": "View", "viewType": "XML", "path": "perf.review.view", "controlId": "pages", "controlAggregation": "pages" },
+      "routes": [
+        { "name": "login", "pattern": "", "target": "login" },
+        { "name": "reviews", "pattern": "reviews", "target": "reviews" },
+        { "name": "review", "pattern": "reviews/{id}", "target": "review" },
+        { "name": "dashboard", "pattern": "dashboard", "target": "dashboard" },
+        { "name": "cycles", "pattern": "cycles", "target": "cycles" }
+      ],
+      "targets": {
+        "login": { "name": "Login", "id": "login" },
+        "reviews": { "name": "Reviews", "id": "reviews" },
+        "review": { "name": "Review", "id": "review" },
+        "dashboard": { "name": "Dashboard", "id": "dashboard" },
+        "cycles": { "name": "Cycles", "id": "cycles" }
+      }
+    }
+  }
+}
