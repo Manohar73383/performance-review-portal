@@ -2,6 +2,8 @@
 
 Yearly goal setting and performance reviews for employees, managers and HR.
 
+**[Live demo](https://performance-review-portal-257j.onrender.com)**: log in as `meera` (manager) or `hari` (HR), password `demo123`. The first load can be slow.
+
 **Stack:** SAPUI5 (OpenUI5) · Node.js · Express · SQL (SQLite)
 
 ## Review flow
