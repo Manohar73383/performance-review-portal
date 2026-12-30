@@ -6,7 +6,7 @@
   "scripts": {
     "start": "ui5 serve --port 8080",
     "build": "ui5 build --all --clean-dest",
-    "test": "node --test"
+    "test": "node --test \"test/*.test.js\""
   },
   "engines": {
     "node": ">=22.13 <23"

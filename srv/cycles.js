@@ -1,5 +1,14 @@
 const { HttpError } = require("./errors");
 
+// Stages grouped for the pie chart, in the order a review goes through them.
+const GROUPS = [
+  { label: "Goal setting", stages: ["GOAL_SETTING", "GOAL_APPROVAL"] },
+  { label: "In progress", stages: ["IN_PROGRESS"] },
+  { label: "Under review", stages: ["MANAGER_REVIEW", "HR_PUBLISH"] },
+  { label: "Published", stages: ["PUBLISHED"] }
+];
+const average = (values) => (values.length ? values.reduce((sum, v) => sum + v, 0) / values.length : null);
+
 const STAGES = ["GOAL_SETTING", "GOAL_APPROVAL", "IN_PROGRESS", "MANAGER_REVIEW", "HR_PUBLISH", "PUBLISHED"];
 
 function createCycleService(db, reviews) {
@@ -41,15 +50,36 @@ function createCycleService(db, reviews) {
       throw new HttpError(403, "Only managers and HR can open the dashboard");
     }
     const rows = reviews.list(user, cycleId);
+    // A rating counts only after the manager has submitted it.
+    const rated = rows.filter((r) => ["HR_PUBLISH", "PUBLISHED"].includes(r.stage));
+    const progressOf = db.prepare(
+      "SELECT SUM(progress * weight) * 1.0 / SUM(weight) AS value FROM goal WHERE review_id = ?"
+    );
+    const progress = rows
+      .map((r) => ({ label: r.employee, value: progressOf.get(r.id).value }))
+      .filter((item) => item.value !== null)
+      .map((item) => ({ ...item, value: Math.round(item.value) }));
+    const published = rows.filter((r) => r.stage === "PUBLISHED").length;
+    const rating = average(rated.map((r) => r.rating));
     const withPercent = (items) => {
       const max = Math.max(1, ...items.map((item) => item.value));
       return items.map((item) => ({ ...item, percent: (item.value / max) * 100 }));
     };
     return {
+      kpis: {
+        total: rows.length,
+        completion: rows.length ? Math.round((100 * published) / rows.length) : 0,
+        rating: rating === null ? "-" : rating.toFixed(1),
+        progress: Math.round(average(progress.map((item) => item.value)) || 0)
+      },
+      groups: GROUPS.map((group) => ({
+        label: group.label, value: rows.filter((r) => group.stages.includes(r.stage)).length
+      })),
+      progress,
       stages: withPercent(STAGES.map((stage) => ({ stage, value: rows.filter((r) => r.stage === stage).length }))),
-      ratings: withPercent([5, 4, 3, 2, 1].map((score) => ({
+      ratings: withPercent([1, 2, 3, 4, 5].map((score) => ({
         label: `Rating ${score}`,
-        value: rows.filter((r) => r.rating !== null && Math.round(r.rating) === score).length
+        value: rated.filter((r) => r.rating !== null && Math.round(r.rating) === score).length
       })))
     };
   }

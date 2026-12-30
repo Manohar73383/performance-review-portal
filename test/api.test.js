@@ -98,3 +98,16 @@ test("demo data loads once", () => {
   seedDemoData(db);
   assert.strictEqual(db.prepare("SELECT COUNT(*) AS n FROM review").get().n, 3);
 });
+
+test("dashboard gives KPI and chart data", () => {
+  const db = createDb();
+  seedDemoData(db);
+  const reviews = require("../srv/reviews").createReviewService(db);
+  const cycles = require("../srv/cycles").createCycleService(db, reviews);
+  const meera = db.prepare("SELECT id, role FROM user WHERE username = 'meera'").get();
+  const data = cycles.dashboard(meera, 1);
+  assert.deepStrictEqual(data.kpis, { total: 3, completion: 33, rating: "4.0", progress: 60 });
+  assert.deepStrictEqual(data.groups.map((g) => g.value), [1, 0, 1, 1]);
+  assert.deepStrictEqual(data.progress.map((p) => p.value), [100, 0, 81]);
+  assert.deepStrictEqual(data.ratings.map((r) => r.value), [0, 0, 0, 1, 0]);
+});

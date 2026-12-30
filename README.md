@@ -18,7 +18,7 @@ Managers can send goals or a self review back with a note.
 - Weighted goals that must add up to 100%
 - Manager ratings stay hidden from the employee until HR publishes them
 - History of who did what on each review
-- Dashboard of review stages and rating spread
+- Dashboard with KPI cards, a donut chart and column charts (custom SAPUI5 controls drawing SVG)
 - HR opens and closes review cycles
 
 ![Reviews](reviews.png)
